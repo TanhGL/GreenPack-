@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenPack | Bao bì thông minh</title>
+<style>
+:root{--green:#176b4b;--green2:#2d936b;--mint:#eaf6ef;--cream:#fbfaf5;--ink:#20352b;--muted:#64756c;--line:#dce9df;--gold:#e8b84c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:850;font-size:22px;color:var(--green);letter-spacing:-.7px}.logo span{color:#9acb75}
+nav{display:flex;gap:22px;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:650}nav a:hover{color:var(--green)}
+.btn{border:0;border-radius:999px;padding:11px 18px;background:var(--green);color:white;font-weight:700;cursor:pointer}.btn:hover{background:#10563b}
+main{max-width:1100px;margin:auto;padding:0 22px}.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding:65px 0 55px}
+.eyebrow{color:var(--green2);font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:13px 0 18px}.hero p{font-size:17px;color:var(--muted);max-width:550px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn.secondary{background:white;color:var(--green);border:1px solid var(--line)}
+.visual{background:linear-gradient(145deg,#dff1e4,#f4f3df);border-radius:28px;min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden}
+.pack{width:205px;height:245px;background:linear-gradient(145deg,#fff,#e7f0df);border:2px solid #c6d9c5;border-radius:18px 18px 28px 28px;box-shadow:0 25px 45px #315a3a25;transform:rotate(-7deg);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.pack:before{content:"";position:absolute;top:13px;left:15px;right:15px;border-top:5px dashed #9fbd9c}
+.leaf{font-size:62px}.pack strong{font-size:23px;color:var(--green)}.pack small{color:var(--muted);font-size:11px;letter-spacing:1px}
+.float{position:absolute;background:white;border:1px solid var(--line);border-radius:14px;padding:11px 15px;box-shadow:0 8px 25px #244a3214;font-size:13px;font-weight:700}.f1{top:42px;left:22px}.f2{bottom:38px;right:18px}
+section{padding:48px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 28px}.section-head h2{font-size:31px;letter-spacing:-.8px;margin:7px 0}.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 7px 22px #214a3010}.icon{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:24px;margin-bottom:14px}.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:0}.tag{display:inline-block;margin-top:15px;padding:5px 10px;background:var(--mint);color:var(--green);font-size:12px;border-radius:999px;font-weight:750}
+.product{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch}.product-art{background:#eaf4e9;border-radius:22px;display:grid;place-items:center;min-height:280px}.product-art .pack{transform:rotate(4deg) scale(.8)}.product-info{background:white;border:1px solid var(--line);border-radius:22px;padding:28px}.product-info ul{padding-left:20px;color:var(--muted)}.product-info li{margin:8px 0}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stars{color:#d69b22;letter-spacing:2px}.review small{color:var(--muted)}
+.points{background:linear-gradient(130deg,#14583e,#27815c);border-radius:26px;padding:30px;color:white;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.points p{color:#dcefe3}.points h2{font-size:30px;margin:5px 0}.pointbox{background:#ffffff16;border:1px solid #ffffff35;border-radius:20px;padding:22px}.bigpoints{font-size:42px;font-weight:850;line-height:1.1}.pointbox label{display:block;font-size:13px;color:#e0f1e6;margin:12px 0 6px}.pointbox input{width:100%;padding:12px;border:0;border-radius:10px;font-size:15px}.pointbox button{margin-top:12px;background:#f4d77e;color:#29452f;width:100%}.result{margin-top:12px;font-weight:700;min-height:24px}
+.steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.step{background:#ffffff18;border-radius:12px;padding:10px 12px;font-size:13px}
+footer{margin-top:45px;background:#123f2e;color:#e7f3eb;padding:30px 22px}.foot{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#b8d1c1}
+.notice{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+@media(max-width:760px){.hero,.product,.points{grid-template-columns:1fr}.hero{padding-top:42px}.visual{min-height:280px}.cards,.reviews{grid-template-columns:1fr}nav{gap:12px}nav a{font-size:12px}.nav{align-items:flex-start}.nav .btn{display:none}.points{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Green<span>Pack</span> 🌱</div><nav><a href="#gioithieu">Giới thiệu</a><a href="#sanpham">Sản phẩm</a><a href="#danhgia">Đánh giá</a><a href="#tichdiem">Tích điểm</a></nav><a class="btn" href="#tichdiem" style="text-decoration:none">Tham gia ngay</a></div></header>
+<main>
+<section class="hero" id="gioithieu">
+ <div><div class="eyebrow">Bao bì thông minh · Tiêu dùng xanh</div><h1>Gửi đi một đơn hàng,<br><span style="color:var(--green)">gieo thêm điều xanh.</span></h1><p>GreenPack hướng đến giải pháp bao bì thân thiện với môi trường, có thể tái sử dụng và khuyến khích khách hàng hình thành thói quen tiêu dùng bền vững.</p><div class="hero-actions"><a class="btn" href="#sanpham" style="text-decoration:none">Khám phá sản phẩm</a><a class="btn secondary" href="#tichdiem" style="text-decoration:none">Tích điểm xanh</a></div></div>
+ <div class="visual"><div class="float f1">♻️ Tái sử dụng nhiều lần</div><div class="pack"><div class="leaf">🌿</div><strong>GreenPack</strong><small>REUSE · RETURN · REPEAT</small></div><div class="float f2">✨ Mỗi lần dùng là một điểm xanh</div></div>
+</section>
+<section><div class="section-head"><div class="eyebrow">Giá trị cốt lõi</div><h2>Đóng gói thông minh hơn</h2><p>Không chỉ bảo vệ sản phẩm, bao bì còn được thiết kế để tiếp tục hành trình sau khi giao hàng.</p></div>
+ <div class="cards"><article class="card"><div class="icon">♻️</div><h3>Tái sử dụng</h3><p>Thiết kế chắc chắn, thuận tiện để khách hàng giữ lại và sử dụng cho những lần đóng gói tiếp theo.</p><span class="tag">Giảm bao bì dùng một lần</span></article><article class="card"><div class="icon">📲</div><h3>Theo dõi thông minh</h3><p>Mã QR minh họa giúp người dùng xem hướng dẫn sử dụng, bảo quản và tham gia chương trình tích điểm.</p><span class="tag">Kết nối người dùng</span></article><article class="card"><div class="icon">🌱</div><h3>Khuyến khích sống xanh</h3><p>Ghi nhận mỗi lần tái sử dụng bao bì bằng điểm thưởng, tạo động lực duy trì thói quen tích cực.</p><span class="tag">Tạo giá trị lâu dài</span></article></div>
+</section>
+<section id="sanpham"><div class="section-head"><div class="eyebrow">Sản phẩm nổi bật</div><h2>GreenPack Reuse Bag</h2><p>Mẫu bao bì tái sử dụng dành cho hoạt động giao nhận thương mại điện tử.</p></div>
+ <div class="product"><div class="product-art"><div class="pack"><div class="leaf">🌿</div><strong>GreenPack</strong><small>REUSABLE PACKAGE</small></div></div><div class="product-info"><h3>Túi bao bì tái sử dụng</h3><p style="color:var(--muted)">Một ý tưởng bao bì có thể quay lại sử dụng thay vì kết thúc vòng đời sau một lần giao hàng.</p><ul><li>Chất liệu và cấu tạo hướng đến độ bền, dễ vệ sinh.</li><li>Có khu vực gắn mã QR để nhận diện và ghi nhận lượt sử dụng.</li><li>Phù hợp mô hình giao hàng – thu hồi – tái sử dụng.</li><li>Thiết kế gọn nhẹ, dễ gấp và bảo quản.</li></ul><span class="tag">Thông tin sản phẩm demo – thông số sẽ được cập nhật</span></div></div>
+</section>
+<section id="danhgia"><div class="section-head"><div class="eyebrow">Trải nghiệm người dùng</div><h2>Đánh giá thử nghiệm khách hàng</h2><p>Các nhận xét dưới đây là nội dung minh họa để trình bày giao diện, chưa phải phản hồi khảo sát thực tế.</p></div>
+ <div class="reviews"><article class="card review"><div class="stars">★★★★★</div><h3>“Dễ sử dụng và tiện lợi”</h3><p>Túi có thể gấp gọn sau khi dùng, phù hợp để giữ lại cho lần tiếp theo.</p><small>Khách hàng thử nghiệm A · Nhận xét minh họa</small></article><article class="card review"><div class="stars">★★★★☆</div><h3>“Ý tưởng đáng khuyến khích”</h3><p>Chương trình tích điểm tạo thêm động lực để tôi không vứt bỏ bao bì ngay sau khi nhận hàng.</p><small>Khách hàng thử nghiệm B · Nhận xét minh họa</small></article><article class="card review"><div class="stars">★★★★★</div><h3>“Muốn có thêm điểm thu hồi”</h3><p>Nếu có nhiều điểm gửi trả thuận tiện, tôi sẽ sẵn sàng tham gia thường xuyên hơn.</p><small>Khách hàng thử nghiệm C · Nhận xét minh họa</small></article></div>
+</section>
+<section id="tichdiem"><div class="points"><div><div class="eyebrow" style="color:#b8e7c8">GreenPoint rewards</div><h2>Mỗi bao bì được tái sử dụng – thêm một điểm xanh</h2><p>Nhập số lượng bao bì bạn đã tái sử dụng để xem điểm thưởng demo. Cơ chế hiện tại: 1 bao bì hợp lệ = 10 điểm.</p><div class="steps"><span class="step">1. Sử dụng lại bao bì</span><span class="step">2. Ghi nhận lượt dùng</span><span class="step">3. Tích lũy điểm</span></div></div>
+ <div class="pointbox"><div style="font-size:13px;color:#dcefe3">ĐIỂM TÍCH LŨY MINH HỌA</div><div class="bigpoints" id="total">120 <span style="font-size:16px">điểm</span></div><label for="quantity">Số bao bì tái sử dụng thêm</label><input id="quantity" type="number" min="0" max="10000" value="1"><button class="btn" onclick="addPoints()">Cộng điểm demo</button><div class="result" id="result" aria-live="polite">Bạn sẽ nhận thêm 10 điểm.</div><div style="font-size:11px;color:#dcefe3;margin-top:8px">Dữ liệu chỉ lưu trong phiên trình duyệt này; chưa kết nối tài khoản thật.</div></div>
+ </div>
+ <p class="notice">Bản demo ý tưởng: điểm và đánh giá là dữ liệu mẫu, chưa có xác thực QR, tài khoản người dùng hay hệ thống máy chủ.</p>
+</section>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:white">GreenPack 🌱</div><small>Giải pháp bao bì thông minh hướng đến tái sử dụng.</small></div><small>© 2026 GreenPack · Website demo</small></div></footer>
+<script>
+let points=120;
+const qty=document.getElementById('quantity'), result=document.getElementById('result');
+qty.addEventListener('input',()=>{const n=Math.max(0,Math.min(10000,Number(qty.value)||0));result.textContent=`Bạn sẽ nhận thêm ${n*10} điểm.`});
+function addPoints(){const n=Math.max(0,Math.min(10000,Math.floor(Number(qty.value)||0)));if(n===0){result.textContent='Hãy nhập số lượng bao bì lớn hơn 0 nhé.';return;}points+=n*10;document.getElementById('total').innerHTML=points.toLocaleString('vi-VN')+' <span style="font-size:16px">điểm</span>';result.textContent=`Đã cộng ${n*10} điểm demo cho ${n} bao bì. Cảm ơn bạn đã tái sử dụng!`;}
+</script>
+</body></html>
